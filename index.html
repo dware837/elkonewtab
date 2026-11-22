@@ -622,22 +622,10 @@ the packs of yellow-eyed wolves that are also
         <div class="box s9">
           <div class="s9-header">Next Match</div>
           <div class="s9-fixture">
-            <div class="s9-top"><span class="s9-club">Oakland Roots SC</span><a class="s9-link" href="https://www.fotmob.com/teams/1130413/overview">FotMob ↗</a></div>
-            <div class="s9-opponent" id="or-opponent">Loading...</div>
-            <div class="s9-when"><span id="or-date">—</span><span id="or-time">—</span></div>
-            <div class="s9-venue" id="or-venue">—</div>
-          </div>
-          <div class="s9-fixture">
-            <div class="s9-top"><span class="s9-club">Partick Thistle</span><a class="s9-link" href="https://www.fotmob.com/teams/8426/overview">FotMob ↗</a></div>
-            <div class="s9-opponent" id="pt-opponent">Loading...</div>
-            <div class="s9-when"><span id="pt-date">—</span><span id="pt-time">—</span></div>
-            <div class="s9-venue" id="pt-venue">—</div>
-          </div>
-          <div class="s9-fixture">
-            <div class="s9-top"><span class="s9-club">SC Heerenveen</span><a class="s9-link" href="https://www.fotmob.com/teams/10228/overview">FotMob ↗</a></div>
-            <div class="s9-opponent" id="hv-opponent">Loading...</div>
-            <div class="s9-when"><span id="hv-date">—</span><span id="hv-time">—</span></div>
-            <div class="s9-venue" id="hv-venue">—</div>
+            <div class="s9-top"><span class="s9-club">AV Alta FC</span><a class="s9-link" href="https://www.fotmob.com/teams/1701876/overview">FotMob ↗</a></div>
+            <div class="s9-opponent" id="av-opponent">Loading...</div>
+            <div class="s9-when"><span id="av-date">—</span><span id="av-time">—</span></div>
+            <div class="s9-venue" id="av-venue">—</div>
           </div>
           <div class="s9-fixture">
             <div class="s9-top"><span class="s9-club">Seattle Reign FC</span><a class="s9-link" href="https://www.fotmob.com/teams/433031/overview">FotMob ↗</a></div>
@@ -662,18 +650,6 @@ the packs of yellow-eyed wolves that are also
             <div class="s9-opponent" id="sw-opponent">Loading...</div>
             <div class="s9-when"><span id="sw-date">—</span><span id="sw-time">—</span></div>
             <div class="s9-venue" id="sw-venue">—</div>
-          </div>
-          <div class="s9-fixture">
-            <div class="s9-top"><span class="s9-club">Werder Bremen</span><a class="s9-link" href="https://www.fotmob.com/teams/8697/overview">FotMob ↗</a></div>
-            <div class="s9-opponent" id="wb-opponent">Loading...</div>
-            <div class="s9-when"><span id="wb-date">—</span><span id="wb-time">—</span></div>
-            <div class="s9-venue" id="wb-venue">—</div>
-          </div>
-          <div class="s9-fixture">
-            <div class="s9-top"><span class="s9-club">Werder Bremen Women</span><a class="s9-link" href="https://www.fotmob.com/teams/672089/overview">FotMob ↗</a></div>
-            <div class="s9-opponent" id="ww-opponent">Loading...</div>
-            <div class="s9-when"><span id="ww-date">—</span><span id="ww-time">—</span></div>
-            <div class="s9-venue" id="ww-venue">—</div>
           </div>
           <div class="s9-fixture">
             <div class="s9-top"><span class="s9-club">Yeovil Town</span><a class="s9-link" href="https://www.fotmob.com/teams/10198/overview">FotMob ↗</a></div>
@@ -921,6 +897,8 @@ the packs of yellow-eyed wolves that are also
     // FA Cup 2026/27
     'Leatherhead':            'Fetcham Grove',
     'Chesterfield':           'SMH Group Stadium',          // sponsor name only
+    // FA Trophy 2026/27
+    'Tonbridge Angels':       'Longmead Stadium',
   };
 
   // ── Fixtures ────────────────────────────────────────────
@@ -941,10 +919,12 @@ the packs of yellow-eyed wolves that are also
   // 4th Qualifying Round, won the replay 5-2, then went out 4-3 at
   // Chesterfield in the 1st Round on 7 Nov. No more FA Cup games.
   //
-  // FA Trophy placeholder (comp set, opp/venue/time TBC) marks the round
-  // Yeovil enter: 3rd Round, Sat 12 Dec 2026. Fill in opponent, venue
-  // ('H'/'A') and kickoff once drawn. A 3pm UK kickoff is 7:00 AM PT.
-  // If they win, the 4th Round is Sat 16 Jan 2027.
+  // FA Trophy 2026/27 (updated 22 Nov 2026): the 3rd Round draw on
+  // 16 Nov sent Yeovil away to Tonbridge Angels (Sports Mole). The
+  // date and time below are the FA's default for the round (Sat 12
+  // Dec, 3pm UK = 7:00 AM PT); no club announcement found yet, so
+  // check for a change. If they win, the 4th Round is Sat 16 Jan 2027.
+  // Eastleigh (a) on 24 Nov re-checked: still 7:45pm UK.
   const ytFixtures = [
     { date: '2026-08-08', opp: 'Scunthorpe United',       venue: 'A', time: '7:00 AM' },
     { date: '2026-08-15', opp: 'Carlisle United',         venue: 'H', time: '7:00 AM' },
@@ -971,7 +951,7 @@ the packs of yellow-eyed wolves that are also
     { date: '2026-11-28', opp: 'Harrogate Town',          venue: 'A', time: '7:00 AM' },
     { date: '2026-12-05', opp: 'Hartlepool United',       venue: 'H', time: '7:00 AM' },
     { date: '2026-12-09', opp: 'Wealdstone',              venue: 'H', time: '11:45 AM' },
-    { date: '2026-12-12', opp: 'Opponent TBC',            venue: null, time: null, comp: 'FA Trophy' },
+    { date: '2026-12-12', opp: 'Tonbridge Angels',        venue: 'A', time: '7:00 AM',  comp: 'FA Trophy' }, // default date/time
     { date: '2026-12-19', opp: 'Boston United',           venue: 'A', time: '4:30 AM' },
     { date: '2026-12-26', opp: 'Sutton United',           venue: 'H', time: '7:00 AM' },
     { date: '2026-12-28', opp: 'Woking',                  venue: 'A', time: '7:00 AM' },
@@ -1076,12 +1056,11 @@ the packs of yellow-eyed wolves that are also
   // the day may be slightly off; the widget never displays them.
   // League matches only (no Champions Cup or Leagues Cup), plus the
   // MLS Cup Playoffs.
-  // Updated 8 Nov 2026: beat LAFC 2-1 on Decision Day to take the
-  // West's No. 8 seed. Wild Card vs No. 9 Real Salt Lake at Lumen
-  // Field, Thu 19 Nov, 7:00 PM PT (MLS / soundersfc.com). The winner
-  // plays a best-of-3 Round One series against No. 1 Vancouver
-  // (Game 1 at BC Place); MLS has not set those dates yet, so add
-  // them by hand if Seattle win.
+  // Updated 22 Nov 2026: beat LAFC 2-1 on Decision Day to take the
+  // West's No. 8 seed, then lost the Wild Card to No. 9 Real Salt
+  // Lake on 19 Nov (1-1, RSL won 4-2 on penalties). The 2026 season
+  // is over and the widget shows "Season complete". Replace this
+  // list with the 2027 schedule once MLS releases it.
   // Eastern Conference clubs Seattle only hosts this season (Chicago
   // Fire, New York Red Bulls, CF Montréal) are omitted from the
   // grounds map since no away venue is ever needed for them.
@@ -1141,7 +1120,7 @@ the packs of yellow-eyed wolves that are also
     { date: '2026-10-28', opp: 'Houston Dynamo FC',      venue: 'H', time: '7:30 PM' },
     { date: '2026-11-01', opp: 'Vancouver Whitecaps FC', venue: 'A', time: '1:30 PM' }, // moved from Oct 31
     { date: '2026-11-07', opp: 'LAFC',                   venue: 'H', time: '4:00 PM' }, // Decision Day, won 2-1
-    { date: '2026-11-19', opp: 'Real Salt Lake',         venue: 'H', time: '7:00 PM', comp: 'Wild Card' },
+    { date: '2026-11-19', opp: 'Real Salt Lake',         venue: 'H', time: '7:00 PM', comp: 'Wild Card' }, // lost on penalties; season over
   ];
 
   // Sunderland AFC — Premier League 2026/27. Base list from the June
@@ -1176,8 +1155,10 @@ the packs of yellow-eyed wolves that are also
   // Boxing Day onward still carries release-day times; the next TV
   // batch is due the week of 30 Nov.
   // Carabao Cup: beat Brentford in Round 4 (28 Oct) and drew Crystal
-  // Palace away in the quarter-finals, week commencing 14 Dec. Day and
-  // kickoff not yet set, so it sits in a window until announced.
+  // Palace away in the quarter-finals. Palace confirmed the tie for
+  // Wed 16 Dec, 7:30pm UK, at Selhurst Park, live on Sky (cpfc.co.uk).
+  // Re-checked 22 Nov 2026: the Jagiellonia (8pm UK) and Spurs
+  // (2:05pm UK) kickoffs are unchanged.
   const suGrounds = {
     'AFC Bournemouth':        'Dean Court',
     'Arsenal':                'Emirates Stadium',              // sponsor name only
@@ -1228,7 +1209,7 @@ the packs of yellow-eyed wolves that are also
     { date: '2026-12-06', opp: 'Newcastle United',       venue: 'A', time: '6:00 AM' },  // moved for TV
     { date: '2026-12-10', opp: 'AC Milan',               venue: 'A', time: '12:00 PM', comp: 'UEL' },
     { date: '2026-12-13', opp: 'Nottingham Forest',      venue: 'H', time: '6:00 AM' },  // moved (Europa League)
-    { date: '2026-12-15', dateEnd: '2026-12-17', opp: 'Crystal Palace', venue: 'A', time: null, comp: 'League Cup' }, // QF window
+    { date: '2026-12-16', opp: 'Crystal Palace',         venue: 'A', time: '11:30 AM', comp: 'League Cup' }, // QF
     { date: '2026-12-20', opp: 'Crystal Palace',         venue: 'H', time: '6:00 AM' },  // moved for TV
     { date: '2026-12-26', opp: 'Everton',                venue: 'A', time: '7:00 AM' },
     { date: '2026-12-30', opp: 'Manchester United',      venue: 'A', time: '12:00 PM' },
@@ -1262,17 +1243,18 @@ the packs of yellow-eyed wolves that are also
   // traditional name where one exists, sponsor-only names are marked.
   //
   // A fixture with a dateEnd has only been placed in a window so far
-  // (the Bundesliga and Frauen-Bundesliga set exact days and kickoffs
-  // a few weeks ahead). The widget shows the window, e.g. "Dec 4-6",
-  // until you replace it with the real date, time and no dateEnd.
+  // (a cup tie drawn for a week, say, before the day is set). The
+  // widget shows the window, e.g. "Dec 4-6", until you replace it
+  // with the real date, time and no dateEnd. None are in use now.
 
   // Sunderland AFC Women — Women's Super League 2 2026/27 plus
   // the Subway Players Cup (Women's League Cup) league phase.
   // League list from the 2026-27 WSL 2 Wikipedia article and
   // footballwebpages.co.uk; cup dates, kickoffs and venues from
   // wslfootball.com. Checked 11 Oct 2026; Nov-Dec dates and kickoffs
-  // re-checked against footballwebpages.co.uk on 8 Nov 2026 (no
-  // changes). Kickoffs are release-day times and may move for TV.
+  // re-checked against footballwebpages.co.uk on 8 Nov and again on
+  // 22 Nov 2026 (no changes). Kickoffs are release-day times and may
+  // move for TV.
   // Still to come once drawn: Players Cup knockouts if they finish in
   // the top eight of the league phase (QF 13-14 Jan, SF 10-11 Feb,
   // final 13-14 Mar 2027), and the Women's FA Cup, not yet drawn
@@ -1324,248 +1306,18 @@ the packs of yellow-eyed wolves that are also
     { date: '2027-05-08', opp: 'Watford', venue: 'H', time: '5:00 AM' },
   ];
 
-  // Partick Thistle — Scottish Championship 2026/27.
-  // Cross-checked between footballwebpages.co.uk and FotMob on
-  // 11 Oct 2026. League Cup run ended in round 2 (lost 1-0 at Hibs).
-  // Saturday 3pm kickoffs are release-day times; Friday and midweek
-  // games are announced individually.
-  // Scottish Cup (updated 8 Nov 2026): drawn away to Elgin City in the
-  // third round, Sat 28 Nov, 3pm UK (scottishfa.co.uk draw; date and
-  // time from footballwebpages.co.uk and Sky Sports). If they win, the
-  // fourth round is Sat 16 Jan 2027, a free league weekend.
-  // Challenge Cup: won 3-0 at Edinburgh City in the round of 32 on
-  // 3 Nov. Next-round date not found yet; add it by hand.
-  const ptGrounds = {
-    'Elgin City':                   'Borough Briggs',
-    'Arbroath':                     'Gayfield Park',
-    'Ayr United':                   'Somerset Park',
-    'Dunfermline Athletic':         'East End Park',
-    'Greenock Morton':              'Cappielow',
-    'Inverness Caledonian Thistle': 'Caledonian Stadium',
-    'Livingston':                   'Almondvale Stadium',
-    'Queen\'s Park':                'Lesser Hampden',
-    'Raith Rovers':                 'Stark\'s Park',
-    'Stenhousemuir':                'Ochilview Park',
-  };
+  // ── AV Alta FC (added 22 Nov 2026) ──────────────────────
+  // USL League One 2026. Same conventions as the blocks above.
+  // The regular season ended 24 Oct at home to Corpus Christi FC
+  // (10:30 PM ET, so 7:30 PM PT, per ESPN). AV Alta finished 13th
+  // and missed the playoffs, so the widget shows "Season complete".
+  // Only the final game is listed. Replace this with the 2027
+  // schedule when the USL releases it. Home ground is Lancaster
+  // Municipal Stadium. Add away grounds to avGrounds as needed.
+  const avGrounds = {};
 
-  const ptFixtures = [
-    { date: '2026-08-01', opp: 'Greenock Morton', venue: 'A', time: null },
-    { date: '2026-08-07', opp: 'Livingston', venue: 'H', time: null },
-    { date: '2026-08-21', opp: 'Inverness Caledonian Thistle', venue: 'A', time: null },
-    { date: '2026-08-29', opp: 'Queen\'s Park', venue: 'H', time: null },
-    { date: '2026-09-05', opp: 'Ayr United', venue: 'H', time: null },
-    { date: '2026-09-15', opp: 'Stenhousemuir', venue: 'A', time: null },
-    { date: '2026-09-19', opp: 'Raith Rovers', venue: 'H', time: null },
-    { date: '2026-10-03', opp: 'Arbroath', venue: 'H', time: null },
-    { date: '2026-10-10', opp: 'Livingston', venue: 'A', time: null },
-    { date: '2026-10-16', opp: 'Ayr United', venue: 'A', time: '11:30 AM' }, // BBC Scotland
-    { date: '2026-10-20', opp: 'Dunfermline Athletic', venue: 'A', time: '11:45 AM' },
-    { date: '2026-10-24', opp: 'Stenhousemuir', venue: 'H', time: '7:00 AM' },
-    { date: '2026-10-31', opp: 'Greenock Morton', venue: 'H', time: '8:00 AM' }, // DST gap
-    { date: '2026-11-07', opp: 'Queen\'s Park', venue: 'A', time: '7:00 AM' },
-    { date: '2026-11-14', opp: 'Inverness Caledonian Thistle', venue: 'H', time: '7:00 AM' },
-    { date: '2026-11-21', opp: 'Raith Rovers', venue: 'A', time: '7:00 AM' },
-    { date: '2026-11-28', opp: 'Elgin City', venue: 'A', time: '7:00 AM', comp: 'Scottish Cup' },
-    { date: '2026-12-05', opp: 'Dunfermline Athletic', venue: 'H', time: '7:00 AM' },
-    { date: '2026-12-12', opp: 'Arbroath', venue: 'A', time: '7:00 AM' },
-    { date: '2026-12-19', opp: 'Ayr United', venue: 'H', time: '7:00 AM' },
-    { date: '2026-12-26', opp: 'Queen\'s Park', venue: 'H', time: '7:00 AM' },
-    { date: '2027-01-02', opp: 'Stenhousemuir', venue: 'A', time: '7:00 AM' },
-    { date: '2027-01-09', opp: 'Livingston', venue: 'H', time: '7:00 AM' },
-    { date: '2027-01-23', opp: 'Greenock Morton', venue: 'A', time: '7:00 AM' },
-    { date: '2027-01-30', opp: 'Inverness Caledonian Thistle', venue: 'A', time: '7:00 AM' },
-    { date: '2027-02-13', opp: 'Raith Rovers', venue: 'H', time: '7:00 AM' },
-    { date: '2027-02-20', opp: 'Dunfermline Athletic', venue: 'A', time: '7:00 AM' },
-    { date: '2027-02-27', opp: 'Arbroath', venue: 'H', time: '7:00 AM' },
-    { date: '2027-03-06', opp: 'Ayr United', venue: 'A', time: '7:00 AM' },
-    { date: '2027-03-13', opp: 'Queen\'s Park', venue: 'A', time: '7:00 AM' },
-    { date: '2027-03-20', opp: 'Stenhousemuir', venue: 'H', time: '8:00 AM' }, // DST gap
-    { date: '2027-03-27', opp: 'Raith Rovers', venue: 'A', time: '8:00 AM' }, // DST gap
-    { date: '2027-04-03', opp: 'Inverness Caledonian Thistle', venue: 'H', time: '7:00 AM' },
-    { date: '2027-04-10', opp: 'Greenock Morton', venue: 'H', time: '7:00 AM' },
-    { date: '2027-04-17', opp: 'Livingston', venue: 'A', time: '7:00 AM' },
-    { date: '2027-04-24', opp: 'Dunfermline Athletic', venue: 'H', time: '7:00 AM' },
-    { date: '2027-04-30', opp: 'Arbroath', venue: 'A', time: '11:45 AM' },
-  ];
-
-  // Werder Bremen — Bundesliga 2026/27 plus the DFB-Pokal. Dates and
-  // windows from anstosszeiten.de and hessenschau.de; the Pokal tie
-  // from the DFB's second-round schedule (10 Sep 2026). Checked
-  // 11 Oct 2026. Matchdays 1-11 and 34 have exact kickoffs; the DFL
-  // fixes the rest in batches, so update those windows as they come.
-  // German kickoffs convert to Pacific with the same DST rule as the
-  // UK games (Germany changes clocks on the same days), minus 9 hours
-  // most of the year, minus 8 in the gap windows. No European games
-  // this season. Out of the DFB-Pokal: lost 3-2 at Dortmund in the
-  // second round on 27 Oct. Re-checked 8 Nov 2026 against
-  // anstosszeiten.de: matchdays 12-17 are still unscheduled windows.
-  const wbGrounds = {
-    'Bayer Leverkusen':          'BayArena',
-    'Bayern Munich':             'Allianz Arena',              // sponsor name only
-    'Borussia Dortmund':         'Westfalenstadion',
-    'Borussia Mönchengladbach':  'Borussia-Park',
-    'Eintracht Frankfurt':       'Waldstadion',
-    'FC Augsburg':               'WWK Arena',                  // sponsor name
-    'Hamburger SV':              'Volksparkstadion',
-    'Mainz 05':                  'Mewa Arena',                 // sponsor name only
-    'RB Leipzig':                'Zentralstadion',
-    'SC Freiburg':               'Europa-Park Stadion',        // sponsor name only
-    'SC Paderborn':              'Home Deluxe Arena',          // sponsor name only
-    'Schalke 04':                'Arena AufSchalke',
-    'SV Elversberg':             'Ursapharm-Arena an der Kaiserlinde', // sponsor name
-    'TSG Hoffenheim':            'Rhein-Neckar-Arena',
-    'Union Berlin':              'Stadion An der Alten Försterei',
-    'VfB Stuttgart':             'Neckarstadion',
-    '1. FC Köln':                'Müngersdorfer Stadion',
-  };
-
-  const wbFixtures = [
-    { date: '2026-08-30', opp: 'SC Freiburg', venue: 'A', time: null },
-    { date: '2026-09-05', opp: 'RB Leipzig', venue: 'H', time: null },
-    { date: '2026-09-12', opp: '1. FC Köln', venue: 'A', time: null },
-    { date: '2026-09-19', opp: 'FC Augsburg', venue: 'H', time: null },
-    { date: '2026-10-09', opp: 'Borussia Dortmund', venue: 'A', time: null },
-    { date: '2026-10-17', opp: 'SC Paderborn', venue: 'H', time: '6:30 AM' },
-    { date: '2026-10-24', opp: 'Mainz 05', venue: 'A', time: '6:30 AM' },
-    { date: '2026-10-27', opp: 'Borussia Dortmund', venue: 'A', time: '12:45 PM', comp: 'DFB-Pokal' }, // DST gap
-    { date: '2026-10-31', opp: 'TSG Hoffenheim', venue: 'H', time: '7:30 AM' }, // DST gap
-    { date: '2026-11-07', opp: 'VfB Stuttgart', venue: 'A', time: '9:30 AM' },
-    { date: '2026-11-22', opp: 'Hamburger SV', venue: 'H', time: '8:30 AM' },
-    { date: '2026-11-27', opp: 'Borussia Mönchengladbach', venue: 'H', time: '11:30 AM' },
-    { date: '2026-12-04', dateEnd: '2026-12-06', opp: 'Eintracht Frankfurt', venue: 'A', time: null },
-    { date: '2026-12-11', dateEnd: '2026-12-13', opp: 'Bayer Leverkusen', venue: 'H', time: null },
-    { date: '2026-12-18', dateEnd: '2026-12-20', opp: 'Bayern Munich', venue: 'A', time: null },
-    { date: '2027-01-08', dateEnd: '2027-01-10', opp: 'Union Berlin', venue: 'H', time: null },
-    { date: '2027-01-12', dateEnd: '2027-01-14', opp: 'Schalke 04', venue: 'A', time: null }, // midweek
-    { date: '2027-01-15', dateEnd: '2027-01-17', opp: 'SV Elversberg', venue: 'H', time: null },
-    { date: '2027-01-22', dateEnd: '2027-01-24', opp: 'SC Freiburg', venue: 'H', time: null },
-    { date: '2027-01-29', dateEnd: '2027-01-31', opp: 'RB Leipzig', venue: 'A', time: null },
-    { date: '2027-02-05', dateEnd: '2027-02-07', opp: '1. FC Köln', venue: 'H', time: null },
-    { date: '2027-02-12', dateEnd: '2027-02-14', opp: 'FC Augsburg', venue: 'A', time: null },
-    { date: '2027-02-19', dateEnd: '2027-02-21', opp: 'Borussia Dortmund', venue: 'H', time: null },
-    { date: '2027-02-26', dateEnd: '2027-02-28', opp: 'SC Paderborn', venue: 'A', time: null },
-    { date: '2027-03-02', dateEnd: '2027-03-04', opp: 'Mainz 05', venue: 'H', time: null }, // midweek
-    { date: '2027-03-05', dateEnd: '2027-03-07', opp: 'TSG Hoffenheim', venue: 'A', time: null },
-    { date: '2027-03-12', dateEnd: '2027-03-14', opp: 'VfB Stuttgart', venue: 'H', time: null },
-    { date: '2027-03-19', dateEnd: '2027-03-21', opp: 'Hamburger SV', venue: 'A', time: null },
-    { date: '2027-04-02', dateEnd: '2027-04-04', opp: 'Borussia Mönchengladbach', venue: 'A', time: null },
-    { date: '2027-04-09', dateEnd: '2027-04-11', opp: 'Eintracht Frankfurt', venue: 'H', time: null },
-    { date: '2027-04-16', dateEnd: '2027-04-18', opp: 'Bayer Leverkusen', venue: 'A', time: null },
-    { date: '2027-04-23', dateEnd: '2027-04-25', opp: 'Bayern Munich', venue: 'H', time: null },
-    { date: '2027-05-07', dateEnd: '2027-05-09', opp: 'Union Berlin', venue: 'A', time: null },
-    { date: '2027-05-14', dateEnd: '2027-05-16', opp: 'Schalke 04', venue: 'H', time: null },
-    { date: '2027-05-22', opp: 'SV Elversberg', venue: 'A', time: '6:30 AM' }, // final matchday
-  ];
-
-  // Werder Bremen Women — Google Pixel Frauen-Bundesliga 2026/27 plus
-  // the DFB-Pokal der Frauen. Matchday windows and the confirmed
-  // kickoffs (matchdays 7 and 9) from the DFB data centre, checked
-  // 11 Oct 2026. The Pokal tie at Mainz on 31 Oct is from FotMob only.
-  // Home games are usually at Weserstadion Platz 11; a few big ones
-  // move to the main Weserstadion, so edit the home ground by hand
-  // when one is announced.
-  // Checked again 8 Nov 2026: the Union Berlin game (matchday 10) is
-  // still only a window; sources disagree on the day (Sat 14 or Sun
-  // 15 Nov), so it stays as a window until the DFB confirms it. The
-  // Pokal result at Mainz on 31 Oct could not be confirmed; if they
-  // won, the quarter-finals are 10-11 Mar 2027.
-  const wwGrounds = {
-    'Bayer Leverkusen':     'Ulrich-Haberland-Stadion',
-    'Bayern Munich':        'FC Bayern Campus',
-    'Eintracht Frankfurt':  'Stadion am Brentanobad',
-    'Hamburger SV':         'Volksparkstadion',
-    'Mainz 05':             'Bruchwegstadion',
-    'RB Leipzig':           'Sportanlage Gontardweg',
-    'SC Freiburg':          'Dreisamstadion',
-    'TSG Hoffenheim':       'Dietmar-Hopp-Stadion',
-    'Union Berlin':         'Stadion An der Alten Försterei',
-    'VfB Stuttgart':        'Stadion Hafenbahnstraße',
-    'VfL Wolfsburg':        'AOK Stadion',                 // sponsor name only
-    '1. FC Köln':           'Franz-Kremer-Stadion',
-    '1. FC Nürnberg':       'Max-Morlock-Stadion',
-  };
-
-  const wwFixtures = [
-    { date: '2026-08-24', opp: 'Mainz 05', venue: 'A', time: null },
-    { date: '2026-08-30', opp: 'RB Leipzig', venue: 'H', time: null },
-    { date: '2026-09-06', opp: 'VfL Wolfsburg', venue: 'A', time: null },
-    { date: '2026-09-11', opp: 'Hamburger SV', venue: 'H', time: null },
-    { date: '2026-09-21', opp: 'VfB Stuttgart', venue: 'H', time: null },
-    { date: '2026-09-26', opp: 'VfL Bochum', venue: 'A', time: null, comp: 'DFB-Pokal' },
-    { date: '2026-10-02', opp: 'Bayer Leverkusen', venue: 'A', time: null },
-    { date: '2026-10-18', opp: 'TSG Hoffenheim', venue: 'H', time: '7:00 AM' },
-    { date: '2026-10-23', dateEnd: '2026-10-26', opp: 'SC Freiburg', venue: 'H', time: null },
-    { date: '2026-10-31', opp: 'Mainz 05', venue: 'A', time: '6:00 AM', comp: 'DFB-Pokal' }, // DST gap; date and time from FotMob only
-    { date: '2026-11-06', opp: 'Bayern Munich', venue: 'A', time: '9:30 AM' },
-    { date: '2026-11-13', dateEnd: '2026-11-16', opp: 'Union Berlin', venue: 'H', time: null },
-    { date: '2026-11-20', dateEnd: '2026-11-23', opp: '1. FC Köln', venue: 'A', time: null },
-    { date: '2026-12-11', dateEnd: '2026-12-14', opp: 'Eintracht Frankfurt', venue: 'H', time: null },
-    { date: '2026-12-18', dateEnd: '2026-12-21', opp: '1. FC Nürnberg', venue: 'A', time: null },
-    { date: '2027-01-15', dateEnd: '2027-01-18', opp: 'Mainz 05', venue: 'H', time: null },
-    { date: '2027-01-22', dateEnd: '2027-01-25', opp: 'RB Leipzig', venue: 'A', time: null },
-    { date: '2027-01-29', dateEnd: '2027-02-01', opp: 'VfL Wolfsburg', venue: 'H', time: null },
-    { date: '2027-02-05', dateEnd: '2027-02-08', opp: 'Hamburger SV', venue: 'A', time: null },
-    { date: '2027-02-12', dateEnd: '2027-02-15', opp: 'VfB Stuttgart', venue: 'A', time: null },
-    { date: '2027-02-19', dateEnd: '2027-02-22', opp: 'Bayer Leverkusen', venue: 'H', time: null },
-    { date: '2027-03-12', dateEnd: '2027-03-15', opp: 'TSG Hoffenheim', venue: 'A', time: null },
-    { date: '2027-03-19', dateEnd: '2027-03-22', opp: 'SC Freiburg', venue: 'A', time: null },
-    { date: '2027-03-27', dateEnd: '2027-03-29', opp: 'Bayern Munich', venue: 'H', time: null },
-    { date: '2027-04-09', dateEnd: '2027-04-12', opp: 'Union Berlin', venue: 'A', time: null },
-    { date: '2027-04-30', dateEnd: '2027-05-03', opp: '1. FC Köln', venue: 'H', time: null },
-    { date: '2027-05-07', dateEnd: '2027-05-10', opp: 'Eintracht Frankfurt', venue: 'A', time: null },
-    { date: '2027-05-23', opp: '1. FC Nürnberg', venue: 'H', time: null }, // final matchday, all kick off together; time TBC
-  ];
-
-  // ── New clubs (added 8 Nov 2026) ────────────────────────
-  // Same conventions as the blocks above.
-
-  // Oakland Roots SC — USL Championship 2026. The regular season ended
-  // 24 Oct with a 3-2 loss at Sacramento Republic, which left Oakland
-  // 10th in the West and out of the playoffs, so the widget shows
-  // "Season complete". Only the final game is listed. Replace this
-  // with the 2027 schedule when the USL releases it (the 2026 list
-  // came out in mid-December).
-  const orGrounds = {
-    'Sacramento Republic FC':  'Heart Health Park',          // sponsor name only
-  };
-
-  const orFixtures = [
-    { date: '2026-10-24', opp: 'Sacramento Republic FC', venue: 'A', time: '7:00 PM' }, // lost 3-2; season over
-  ];
-
-  // SC Heerenveen — Eredivisie 2026/27 plus the KNVB Beker. Listed
-  // from today (8 Nov) onward only, since the widget never shows past
-  // games. The Eredivisie has published exact kickoffs through round 21
-  // (31 Jan); rounds 22 onward are due at the end of December, so add
-  // them then. Dutch kickoffs convert to Pacific the same way as the
-  // German ones: minus 9 hours, minus 8 in the DST gap windows.
-  // Sources: pouletips.nl (full list), cross-checked with sporza.be,
-  // ziggo.nl and footballwebpages.co.uk for rounds 12-17. Rounds 18-21
-  // are pouletips.nl only, with the AZ date also matched on
-  // voetbalwedden.net.
-  // KNVB Beker: won 2-0 at Excelsior Maassluis in round 1 (28 Oct);
-  // round 2 at home to amateurs De Treffers, Wed 2 Dec, 18:45 CET
-  // (voetbalnieuws.nl). The round of 16 is in January if they win.
-  const hvGrounds = {
-    'FC Groningen':            'Euroborg',
-    'Fortuna Sittard':         'Fortuna Sittard Stadion',
-    'FC Utrecht':              'Stadion Galgenwaard',
-    'AZ':                      'AFAS Stadion',               // sponsor name only
-    'FC Twente':               'De Grolsch Veste',           // sponsor name only
-  };
-
-  const hvFixtures = [
-    { date: '2026-11-08', opp: 'Feyenoord',        venue: 'H', time: '3:15 AM' },
-    { date: '2026-11-21', opp: 'FC Groningen',     venue: 'A', time: '12:00 PM' },
-    { date: '2026-11-29', opp: 'Fortuna Sittard',  venue: 'A', time: '5:30 AM' },
-    { date: '2026-12-02', opp: 'De Treffers',      venue: 'H', time: '9:45 AM', comp: 'KNVB Beker' },
-    { date: '2026-12-06', opp: 'SC Cambuur',       venue: 'H', time: '3:15 AM' },  // Frisian derby
-    { date: '2026-12-12', opp: 'Go Ahead Eagles',  venue: 'H', time: '9:45 AM' },
-    { date: '2026-12-19', opp: 'FC Utrecht',       venue: 'A', time: '12:00 PM' },
-    { date: '2027-01-09', opp: 'AZ',               venue: 'A', time: '12:00 PM' },
-    { date: '2027-01-15', opp: 'Sparta Rotterdam', venue: 'H', time: '11:00 AM' },
-    { date: '2027-01-23', opp: 'FC Twente',        venue: 'A', time: '11:00 AM' },
-    { date: '2027-01-31', opp: 'Ajax',             venue: 'H', time: '3:15 AM' },
+  const avFixtures = [
+    { date: '2026-10-24', opp: 'Corpus Christi FC', venue: 'H', time: '7:30 PM' }, // season finale
   ];
 
   function renderNextMatch(fixtures, prefix, homeGround, groundsMap) {
@@ -1635,16 +1387,12 @@ the packs of yellow-eyed wolves that are also
     venueEl.title = venueLabel;
   }
 
-  renderNextMatch(ytFixtures, 'yt', 'Huish Park', grounds);
+  renderNextMatch(avFixtures, 'av', 'Lancaster Municipal Stadium', avGrounds);
   renderNextMatch(srFixtures, 'sr', 'Lumen Field', srGrounds);
   renderNextMatch(ssFixtures, 'ss', 'Lumen Field', ssGrounds);
   renderNextMatch(suFixtures, 'su', 'Stadium of Light', suGrounds);
   renderNextMatch(swFixtures, 'sw', 'Eppleton CW', swGrounds);
-  renderNextMatch(ptFixtures, 'pt', 'Firhill Stadium', ptGrounds);
-  renderNextMatch(wbFixtures, 'wb', 'Weserstadion', wbGrounds);
-  renderNextMatch(wwFixtures, 'ww', 'Weserstadion Platz 11', wwGrounds);
-  renderNextMatch(orFixtures, 'or', 'Oakland Coliseum', orGrounds);
-  renderNextMatch(hvFixtures, 'hv', 'Abe Lenstra Stadion', hvGrounds);
+  renderNextMatch(ytFixtures, 'yt', 'Huish Park', grounds);
 
   // ── Countdown ────────────────────────────────────────────
   // EDIT THESE TWO LINES ONLY. Date is YYYY-MM-DD.
