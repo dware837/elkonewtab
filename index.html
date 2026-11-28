@@ -628,6 +628,12 @@ the packs of yellow-eyed wolves that are also
             <div class="s9-venue" id="av-venue">—</div>
           </div>
           <div class="s9-fixture">
+            <div class="s9-top"><span class="s9-club">Piteå IF</span><a class="s9-link" href="https://www.fotmob.com/teams/181471/overview">FotMob ↗</a></div>
+            <div class="s9-opponent" id="pt-opponent">Loading...</div>
+            <div class="s9-when"><span id="pt-date">—</span><span id="pt-time">—</span></div>
+            <div class="s9-venue" id="pt-venue">—</div>
+          </div>
+          <div class="s9-fixture">
             <div class="s9-top"><span class="s9-club">Seattle Reign FC</span><a class="s9-link" href="https://www.fotmob.com/teams/433031/overview">FotMob ↗</a></div>
             <div class="s9-opponent" id="sr-opponent">Loading...</div>
             <div class="s9-when"><span id="sr-date">—</span><span id="sr-time">—</span></div>
@@ -638,6 +644,18 @@ the packs of yellow-eyed wolves that are also
             <div class="s9-opponent" id="ss-opponent">Loading...</div>
             <div class="s9-when"><span id="ss-date">—</span><span id="ss-time">—</span></div>
             <div class="s9-venue" id="ss-venue">—</div>
+          </div>
+          <div class="s9-fixture">
+            <div class="s9-top"><span class="s9-club">Sligo Rovers</span><a class="s9-link" href="https://www.fotmob.com/teams/6361/overview">FotMob ↗</a></div>
+            <div class="s9-opponent" id="sl-opponent">Loading...</div>
+            <div class="s9-when"><span id="sl-date">—</span><span id="sl-time">—</span></div>
+            <div class="s9-venue" id="sl-venue">—</div>
+          </div>
+          <div class="s9-fixture">
+            <div class="s9-top"><span class="s9-club">Sligo Rovers Women</span><a class="s9-link" href="https://www.fotmob.com/teams/1324050/overview">FotMob ↗</a></div>
+            <div class="s9-opponent" id="slw-opponent">Loading...</div>
+            <div class="s9-when"><span id="slw-date">—</span><span id="slw-time">—</span></div>
+            <div class="s9-venue" id="slw-venue">—</div>
           </div>
           <div class="s9-fixture">
             <div class="s9-top"><span class="s9-club">Sunderland AFC</span><a class="s9-link" href="https://www.fotmob.com/teams/8472/overview">FotMob ↗</a></div>
@@ -925,6 +943,9 @@ the packs of yellow-eyed wolves that are also
   // Dec, 3pm UK = 7:00 AM PT); no club announcement found yet, so
   // check for a change. If they win, the 4th Round is Sat 16 Jan 2027.
   // Eastleigh (a) on 24 Nov re-checked: still 7:45pm UK.
+  // Re-checked 27 Nov 2026: every remaining date and kickoff matches
+  // vavel.com's fixture list, including the Tonbridge tie at 3pm UK.
+  // No changes.
   const ytFixtures = [
     { date: '2026-08-08', opp: 'Scunthorpe United',       venue: 'A', time: '7:00 AM' },
     { date: '2026-08-15', opp: 'Carlisle United',         venue: 'H', time: '7:00 AM' },
@@ -987,6 +1008,10 @@ the packs of yellow-eyed wolves that are also
   // quarterfinal at Gotham on 8 Nov, so the 2026 season is over and
   // the widget shows "Season complete". Replace this list with the
   // 2027 schedule once the NWSL releases it.
+  // Re-checked 27 Nov 2026: still not out. The NWSL said in August it
+  // is aiming for a December release. The 2027 regular season starts
+  // Thu 11 Feb (earliest ever) with a 7-week World Cup pause in June
+  // and July; Decision Day is 31 Oct.
   const srGrounds = {
     'Angel City FC':          'BMO Stadium',
     'Bay FC':                 'PayPal Park',
@@ -1047,23 +1072,23 @@ the packs of yellow-eyed wolves that are also
     // complete" straight away.
   ];
 
-  // Seattle Sounders FC — MLS 2026. Compiled from soundersfc.com press
-  // releases (schedule release plus the Mar 26 rescheduling notice that
-  // moved the RSL match to Sep 23 and the Sporting KC match to Oct 1)
-  // and a daily-updated schedule listing, checked 17 Sep 2026. The
-  // Vancouver away match moved from Oct 31 to Nov 1. Kickoffs for
-  // matches already played are as announced and a few that moved on
-  // the day may be slightly off; the widget never displays them.
-  // League matches only (no Champions Cup or Leagues Cup), plus the
-  // MLS Cup Playoffs.
-  // Updated 22 Nov 2026: beat LAFC 2-1 on Decision Day to take the
-  // West's No. 8 seed, then lost the Wild Card to No. 9 Real Salt
-  // Lake on 19 Nov (1-1, RSL won 4-2 on penalties). The 2026 season
-  // is over and the widget shows "Season complete". Replace this
-  // list with the 2027 schedule once MLS releases it.
-  // Eastern Conference clubs Seattle only hosts this season (Chicago
-  // Fire, New York Red Bulls, CF Montréal) are omitted from the
-  // grounds map since no away venue is ever needed for them.
+  // Seattle Sounders FC — MLS 2027 Sprint Season (updated 27 Nov 2026).
+  // The 2026 season ended with the Wild Card loss to Real Salt Lake on
+  // 19 Nov, so the 2026 list has been replaced. MLS released the Sprint
+  // Season schedule on 29 Oct 2026: 14 Western Conference matches,
+  // 7 home and 7 away, Feb 21 to May 8, then the playoffs and MLS Cup
+  // on Memorial Day weekend. MLS then moves to a summer-to-spring
+  // calendar from July 2027; add the 2027-28 schedule when it is out.
+  //
+  // soundersfc.com only printed six matches in text, so the list was
+  // assembled from each opponent's own schedule release, converted to
+  // PT: RSL (Feb 21), Minnesota (Feb 28), Austin (Mar 6), San Diego FC
+  // (Mar 10), Vancouver (Mar 20), Colorado (Mar 27, 6pm MT), Portland
+  // (Apr 3), Houston (Apr 10, 7pm CT), LA Galaxy (Apr 21), San Jose
+  // (May 1), St. Louis (May 8). Three kickoffs come only from a ticket
+  // listing (SeatGeek) and are marked "check": Sporting KC, LAFC and
+  // FC Dallas. All three dates match other sources.
+  // Every Western Conference ground Seattle visits is in the map below.
   const ssGrounds = {
     'Austin FC':               'Q2 Stadium',
     'Colorado Rapids':         'Dick\'s Sporting Goods Park',
@@ -1085,42 +1110,20 @@ the packs of yellow-eyed wolves that are also
   };
 
   const ssFixtures = [
-    { date: '2026-02-22', opp: 'Colorado Rapids',        venue: 'H', time: '6:00 PM' },
-    { date: '2026-02-28', opp: 'Real Salt Lake',         venue: 'A', time: '4:30 PM' },
-    { date: '2026-03-07', opp: 'St. Louis City SC',      venue: 'A', time: '5:30 PM' },
-    { date: '2026-03-15', opp: 'San Jose Earthquakes',   venue: 'A', time: '4:00 PM' },
-    { date: '2026-03-22', opp: 'Minnesota United FC',    venue: 'A', time: '11:30 AM' },
-    { date: '2026-04-04', opp: 'Houston Dynamo FC',      venue: 'A', time: '5:30 PM' },
-    { date: '2026-04-18', opp: 'St. Louis City SC',      venue: 'H', time: '6:30 PM' },
-    { date: '2026-04-25', opp: 'FC Dallas',              venue: 'H', time: '7:30 PM' },
-    { date: '2026-05-02', opp: 'Sporting Kansas City',   venue: 'A', time: '11:30 AM' },
-    { date: '2026-05-09', opp: 'San Diego FC',           venue: 'H', time: '7:30 PM' },
-    { date: '2026-05-13', opp: 'San Jose Earthquakes',   venue: 'H', time: '6:30 PM' },
-    { date: '2026-05-16', opp: 'LA Galaxy',              venue: 'H', time: '6:15 PM' },
-    { date: '2026-05-24', opp: 'LAFC',                   venue: 'A', time: '6:15 PM' },
-    // World Cup break: May 25 - Jul 16
-    { date: '2026-07-16', opp: 'Portland Timbers',       venue: 'H', time: '7:30 PM' },
-    { date: '2026-07-22', opp: 'Austin FC',              venue: 'A', time: '6:30 PM' },
-    { date: '2026-07-25', opp: 'Philadelphia Union',     venue: 'A', time: '4:30 PM' },
-    { date: '2026-08-01', opp: 'Portland Timbers',       venue: 'A', time: '7:45 PM' },
-    { date: '2026-08-16', opp: 'Vancouver Whitecaps FC', venue: 'H', time: '7:30 PM' },
-    { date: '2026-08-19', opp: 'Austin FC',              venue: 'H', time: '6:30 PM' },
-    { date: '2026-08-22', opp: 'FC Cincinnati',          venue: 'A', time: '4:30 PM' },
-    { date: '2026-08-29', opp: 'Chicago Fire FC',        venue: 'H', time: '1:30 PM' },
-    { date: '2026-09-05', opp: 'New York Red Bulls',     venue: 'H', time: '5:30 PM' },
-    { date: '2026-09-12', opp: 'LA Galaxy',              venue: 'A', time: '7:30 PM' },
-    { date: '2026-09-19', opp: 'Colorado Rapids',        venue: 'A', time: '6:30 PM' },
-    { date: '2026-09-23', opp: 'Real Salt Lake',         venue: 'H', time: '6:30 PM' }, // moved from Apr 12
-    { date: '2026-09-26', opp: 'Minnesota United FC',    venue: 'H', time: '5:30 PM' },
-    { date: '2026-10-01', opp: 'Sporting Kansas City',   venue: 'H', time: '6:30 PM' }, // moved from Sep 9
-    { date: '2026-10-10', opp: 'New England Revolution', venue: 'A', time: '4:30 PM' },
-    { date: '2026-10-14', opp: 'FC Dallas',              venue: 'A', time: '5:30 PM' },
-    { date: '2026-10-17', opp: 'CF Montréal',            venue: 'H', time: '7:30 PM' },
-    { date: '2026-10-24', opp: 'San Diego FC',           venue: 'A', time: '7:30 PM' },
-    { date: '2026-10-28', opp: 'Houston Dynamo FC',      venue: 'H', time: '7:30 PM' },
-    { date: '2026-11-01', opp: 'Vancouver Whitecaps FC', venue: 'A', time: '1:30 PM' }, // moved from Oct 31
-    { date: '2026-11-07', opp: 'LAFC',                   venue: 'H', time: '4:00 PM' }, // Decision Day, won 2-1
-    { date: '2026-11-19', opp: 'Real Salt Lake',         venue: 'H', time: '7:00 PM', comp: 'Wild Card' }, // lost on penalties; season over
+    { date: '2027-02-21', opp: 'Real Salt Lake',         venue: 'H', time: '2:00 PM' }, // home opener
+    { date: '2027-02-28', opp: 'Minnesota United FC',    venue: 'A', time: '12:00 PM' },
+    { date: '2027-03-06', opp: 'Austin FC',              venue: 'A', time: '5:00 PM' },
+    { date: '2027-03-10', opp: 'San Diego FC',           venue: 'H', time: '7:00 PM' },
+    { date: '2027-03-13', opp: 'Sporting Kansas City',   venue: 'H', time: '4:00 PM' }, // check
+    { date: '2027-03-20', opp: 'Vancouver Whitecaps FC', venue: 'A', time: '7:00 PM' },
+    { date: '2027-03-27', opp: 'Colorado Rapids',        venue: 'A', time: '5:00 PM' },
+    { date: '2027-04-03', opp: 'Portland Timbers',       venue: 'H', time: '7:00 PM' },
+    { date: '2027-04-07', opp: 'LAFC',                   venue: 'H', time: '7:00 PM' }, // check
+    { date: '2027-04-10', opp: 'Houston Dynamo FC',      venue: 'A', time: '5:00 PM' },
+    { date: '2027-04-17', opp: 'FC Dallas',              venue: 'H', time: '5:00 PM' }, // check
+    { date: '2027-04-21', opp: 'LA Galaxy',              venue: 'A', time: '7:00 PM' },
+    { date: '2027-05-01', opp: 'San Jose Earthquakes',   venue: 'H', time: '2:00 PM' },
+    { date: '2027-05-08', opp: 'St. Louis City SC',      venue: 'A', time: '5:00 PM' }, // Decision Day
   ];
 
   // Sunderland AFC — Premier League 2026/27. Base list from the June
@@ -1152,8 +1155,15 @@ the packs of yellow-eyed wolves that are also
   //   Newcastle (a) Sat Dec 5  -> Sun Dec 6, 2pm UK
   //   Forest (h)    Sat Dec 12 -> Sun Dec 13, 2pm UK
   //   Palace (h)    Sat Dec 19 -> Sun Dec 20, 2pm UK
-  // Boxing Day onward still carries release-day times; the next TV
-  // batch is due the week of 30 Nov.
+  // Updated 27 Nov 2026 with the Premier League's festive schedule
+  // (flashscore.co.uk) and chelseafc.com's January picks:
+  //   Everton (a)   Sat Dec 26, 3pm UK (unchanged)
+  //   Man Utd (a)   Wed Dec 30 stays, now 7:30pm UK
+  //   Hull (h)      Sat Jan 2, 3pm UK (unchanged)
+  //   Liverpool (h) Wed Jan 6 -> Tue Jan 5, 8:15pm UK
+  //   Chelsea (a)   Sat Jan 16, 3pm UK (confirmed)
+  // Coventry (h) on 23 Jan onward still carries release-day times.
+  // FA Cup 3rd Round (weekend of 9-10 Jan) not yet drawn.
   // Carabao Cup: beat Brentford in Round 4 (28 Oct) and drew Crystal
   // Palace away in the quarter-finals. Palace confirmed the tie for
   // Wed 16 Dec, 7:30pm UK, at Selhurst Park, live on Sky (cpfc.co.uk).
@@ -1212,9 +1222,9 @@ the packs of yellow-eyed wolves that are also
     { date: '2026-12-16', opp: 'Crystal Palace',         venue: 'A', time: '11:30 AM', comp: 'League Cup' }, // QF
     { date: '2026-12-20', opp: 'Crystal Palace',         venue: 'H', time: '6:00 AM' },  // moved for TV
     { date: '2026-12-26', opp: 'Everton',                venue: 'A', time: '7:00 AM' },
-    { date: '2026-12-30', opp: 'Manchester United',      venue: 'A', time: '12:00 PM' },
+    { date: '2026-12-30', opp: 'Manchester United',      venue: 'A', time: '11:30 AM' }, // TV time change
     { date: '2027-01-02', opp: 'Hull City',              venue: 'H', time: '7:00 AM' },
-    { date: '2027-01-06', opp: 'Liverpool',              venue: 'H', time: '12:00 PM' },
+    { date: '2027-01-05', opp: 'Liverpool',              venue: 'H', time: '12:15 PM' }, // moved for TV
     { date: '2027-01-16', opp: 'Chelsea',                venue: 'A', time: '7:00 AM' },
     { date: '2027-01-21', opp: 'Anderlecht',             venue: 'A', time: '12:00 PM', comp: 'UEL' },
     { date: '2027-01-23', opp: 'Coventry City',          venue: 'H', time: '7:00 AM' },
@@ -1255,10 +1265,15 @@ the packs of yellow-eyed wolves that are also
   // re-checked against footballwebpages.co.uk on 8 Nov and again on
   // 22 Nov 2026 (no changes). Kickoffs are release-day times and may
   // move for TV.
+  // Women's FA Cup (updated 27 Nov 2026): the 3rd Round draw on 16 Nov
+  // sent Sunderland away to Nottingham Forest on Sun 13 Dec (thefa.com,
+  // OneFootball). No kickoff or venue confirmed yet, so the time shows
+  // TBC and the venue is held as TBC through the "ground" override
+  // (Forest may not use the City Ground for a cup tie). Round 4 is the
+  // weekend of 16-17 Jan 2027, when WSL clubs enter.
   // Still to come once drawn: Players Cup knockouts if they finish in
   // the top eight of the league phase (QF 13-14 Jan, SF 10-11 Feb,
-  // final 13-14 Mar 2027), and the Women's FA Cup, not yet drawn
-  // for WSL 2 clubs.
+  // final 13-14 Mar 2027).
   const swGrounds = {
     'Birmingham City':          'St Andrew\'s @ Knighthead Park', // sponsor name
     'Bristol City':             'Ashton Gate',
@@ -1289,6 +1304,7 @@ the packs of yellow-eyed wolves that are also
     { date: '2026-11-11', opp: 'Birmingham City', venue: 'A', time: '11:00 AM', comp: 'League Cup' },
     { date: '2026-11-15', opp: 'Newcastle United', venue: 'H', time: '6:00 AM' },
     { date: '2026-11-22', opp: 'Burnley', venue: 'H', time: '6:00 AM', comp: 'League Cup' },
+    { date: '2026-12-13', opp: 'Nottingham Forest', venue: 'A', time: null, comp: 'FA Cup', ground: 'Venue TBC' },
     { date: '2026-12-16', opp: 'Everton', venue: 'H', time: '11:00 AM', comp: 'League Cup' },
     { date: '2026-12-20', opp: 'Sheffield United', venue: 'A', time: '6:00 AM' },
     { date: '2027-01-10', opp: 'Wolverhampton Wanderers', venue: 'H', time: '6:00 AM' },
@@ -1314,11 +1330,53 @@ the packs of yellow-eyed wolves that are also
   // Only the final game is listed. Replace this with the 2027
   // schedule when the USL releases it. Home ground is Lancaster
   // Municipal Stadium. Add away grounds to avGrounds as needed.
+  // Re-checked 27 Nov 2026: no 2027 schedule yet. The 2026 schedule
+  // came out on 16 Dec 2025, so expect 2027 around mid-December.
   const avGrounds = {};
 
   const avFixtures = [
     { date: '2026-10-24', opp: 'Corpus Christi FC', venue: 'H', time: '7:30 PM' }, // season finale
   ];
+
+  // ── Piteå IF (added 27 Nov 2026) ────────────────────────
+  // Women's team; formally Piteå IF Damfotbollsförening (Piteå IF
+  // DFF), but "Women" is not part of the name, so it is listed as
+  // plain Piteå IF. The FotMob link goes to the women's team.
+  // Damallsvenskan 2026. The season ended Sun 15 Nov with a 2-0 loss
+  // at champions BK Häcken, so the widget shows "Season complete".
+  // The 2027 schedule is not out; the 2026 one came out in early 2026,
+  // spring rounds first. Home ground is LF Arena, Piteå.
+  // Svenska Cupen 2026-27: not confirmed whether Piteå have a tie
+  // pending. Damallsvenskan clubs enter in the autumn qualifier and
+  // the group stage starts in February; add it once it is published.
+  // Converting a Swedish kickoff: subtract 9 hours (CET-9=PST,
+  // CEST-9=PDT), but only 8 during the same two DST-gap windows noted
+  // for the UK above, since Sweden changes clocks on the UK's dates.
+  const ptGrounds = {};
+
+  const ptFixtures = [];
+
+  // ── Sligo Rovers (added 27 Nov 2026) ────────────────────
+  // League of Ireland Premier Division 2026. Relegation was confirmed
+  // in October and the season ended with a 2-2 home draw with Derry
+  // City in late October, so the widget shows "Season complete".
+  // Rovers play in the First Division in 2027. The 2026 LOI fixtures
+  // came out on 16 Dec 2025, so expect 2027 around mid-December.
+  // Home ground is The Showgrounds. Irish kickoffs convert exactly
+  // like UK ones (same clock changes), DST-gap windows included.
+  const slGrounds = {};
+
+  const slFixtures = [];
+
+  // ── Sligo Rovers Women (added 27 Nov 2026) ──────────────
+  // League of Ireland Women's Premier Division 2026, scheduled
+  // 14 Mar to 24 Oct. Finished 7th; the season is over. Manager Gavin
+  // Hughes left on 10 Nov and the club is recruiting a replacement.
+  // 2027 fixtures should come out with the men's in December. Home
+  // ground is The Showgrounds. Same conversion rule as the men.
+  const slwGrounds = {};
+
+  const slwFixtures = [];
 
   function renderNextMatch(fixtures, prefix, homeGround, groundsMap) {
     const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' }); // YYYY-MM-DD
@@ -1370,9 +1428,13 @@ the packs of yellow-eyed wolves that are also
       dateLabel = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
     }
 
+    // A fixture can carry its own "ground" when the usual one does not
+    // apply (a cup tie at a different stadium, or one not yet set).
     let venueLabel;
     if (!next.venue) {
       venueLabel = 'Venue TBC';
+    } else if (next.ground) {
+      venueLabel = next.ground + (next.venue === 'H' ? ' (Home)' : ' (Away)');
     } else if (next.venue === 'H') {
       venueLabel = homeGround + ' (Home)';
     } else {
@@ -1388,16 +1450,19 @@ the packs of yellow-eyed wolves that are also
   }
 
   renderNextMatch(avFixtures, 'av', 'Lancaster Municipal Stadium', avGrounds);
+  renderNextMatch(ptFixtures, 'pt', 'LF Arena', ptGrounds);
   renderNextMatch(srFixtures, 'sr', 'Lumen Field', srGrounds);
   renderNextMatch(ssFixtures, 'ss', 'Lumen Field', ssGrounds);
+  renderNextMatch(slFixtures, 'sl', 'The Showgrounds', slGrounds);
+  renderNextMatch(slwFixtures, 'slw', 'The Showgrounds', slwGrounds);
   renderNextMatch(suFixtures, 'su', 'Stadium of Light', suGrounds);
   renderNextMatch(swFixtures, 'sw', 'Eppleton CW', swGrounds);
   renderNextMatch(ytFixtures, 'yt', 'Huish Park', grounds);
 
   // ── Countdown ────────────────────────────────────────────
   // EDIT THESE TWO LINES ONLY. Date is YYYY-MM-DD.
-  const countdownDate  = '2026-11-26';
-  const countdownEvent = 'Thanksgiving';
+  const countdownDate  = '2026-12-25';
+  const countdownEvent = 'Christmas';
 
   (function renderCountdown() {
     // Both dates are treated as plain calendar days in UTC so that
