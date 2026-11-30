@@ -628,6 +628,12 @@ the packs of yellow-eyed wolves that are also
             <div class="s9-venue" id="av-venue">—</div>
           </div>
           <div class="s9-fixture">
+            <div class="s9-top"><span class="s9-club">Hibernian FC</span><a class="s9-link" href="https://www.fotmob.com/teams/10251/overview">FotMob ↗</a></div>
+            <div class="s9-opponent" id="hb-opponent">Loading...</div>
+            <div class="s9-when"><span id="hb-date">—</span><span id="hb-time">—</span></div>
+            <div class="s9-venue" id="hb-venue">—</div>
+          </div>
+          <div class="s9-fixture">
             <div class="s9-top"><span class="s9-club">Piteå IF</span><a class="s9-link" href="https://www.fotmob.com/teams/181471/overview">FotMob ↗</a></div>
             <div class="s9-opponent" id="pt-opponent">Loading...</div>
             <div class="s9-when"><span id="pt-date">—</span><span id="pt-time">—</span></div>
@@ -946,6 +952,8 @@ the packs of yellow-eyed wolves that are also
   // Re-checked 27 Nov 2026: every remaining date and kickoff matches
   // vavel.com's fixture list, including the Tonbridge tie at 3pm UK.
   // No changes.
+  // Re-checked 29 Nov 2026: no club announcement yet for Tonbridge,
+  // so the FA's default (Sat 12 Dec, 3pm UK) still stands.
   const ytFixtures = [
     { date: '2026-08-08', opp: 'Scunthorpe United',       venue: 'A', time: '7:00 AM' },
     { date: '2026-08-15', opp: 'Carlisle United',         venue: 'H', time: '7:00 AM' },
@@ -1012,6 +1020,7 @@ the packs of yellow-eyed wolves that are also
   // is aiming for a December release. The 2027 regular season starts
   // Thu 11 Feb (earliest ever) with a 7-week World Cup pause in June
   // and July; Decision Day is 31 Oct.
+  // Re-checked 29 Nov 2026: still not out.
   const srGrounds = {
     'Angel City FC':          'BMO Stadium',
     'Bay FC':                 'PayPal Park',
@@ -1162,7 +1171,12 @@ the packs of yellow-eyed wolves that are also
   //   Hull (h)      Sat Jan 2, 3pm UK (unchanged)
   //   Liverpool (h) Wed Jan 6 -> Tue Jan 5, 8:15pm UK
   //   Chelsea (a)   Sat Jan 16, 3pm UK (confirmed)
-  // Coventry (h) on 23 Jan onward still carries release-day times.
+  // Updated 29 Nov 2026 with the Premier League's late-January moves
+  // (both for the Europa League; Hayters/LiveScore, matching the
+  // Leeds United club site's list for the same batch):
+  //   Coventry (h)  Sat Jan 23 -> Sun Jan 24, 2pm UK (Sky Sports)
+  //   Spurs (a)     Sat Jan 30 -> Sun Jan 31, 2pm UK (Sky Sports)
+  // Aston Villa (h) on 6 Feb onward still carries release-day times.
   // FA Cup 3rd Round (weekend of 9-10 Jan) not yet drawn.
   // Carabao Cup: beat Brentford in Round 4 (28 Oct) and drew Crystal
   // Palace away in the quarter-finals. Palace confirmed the tie for
@@ -1227,9 +1241,9 @@ the packs of yellow-eyed wolves that are also
     { date: '2027-01-05', opp: 'Liverpool',              venue: 'H', time: '12:15 PM' }, // moved for TV
     { date: '2027-01-16', opp: 'Chelsea',                venue: 'A', time: '7:00 AM' },
     { date: '2027-01-21', opp: 'Anderlecht',             venue: 'A', time: '12:00 PM', comp: 'UEL' },
-    { date: '2027-01-23', opp: 'Coventry City',          venue: 'H', time: '7:00 AM' },
+    { date: '2027-01-24', opp: 'Coventry City',          venue: 'H', time: '6:00 AM' },  // moved (Europa League)
     { date: '2027-01-28', opp: 'Levski Sofia',           venue: 'H', time: '12:00 PM', comp: 'UEL' },
-    { date: '2027-01-30', opp: 'Tottenham Hotspur',      venue: 'A', time: '7:00 AM' },
+    { date: '2027-01-31', opp: 'Tottenham Hotspur',      venue: 'A', time: '6:00 AM' },  // moved (Europa League)
     { date: '2027-02-06', opp: 'Aston Villa',            venue: 'H', time: '7:00 AM' },
     { date: '2027-02-10', opp: 'Hull City',              venue: 'A', time: '12:00 PM' },
     { date: '2027-02-20', opp: 'Everton',                venue: 'H', time: '7:00 AM' },
@@ -1271,6 +1285,7 @@ the packs of yellow-eyed wolves that are also
   // TBC and the venue is held as TBC through the "ground" override
   // (Forest may not use the City Ground for a cup tie). Round 4 is the
   // weekend of 16-17 Jan 2027, when WSL clubs enter.
+  // Re-checked 29 Nov 2026: Forest kickoff and venue still not announced.
   // Still to come once drawn: Players Cup knockouts if they finish in
   // the top eight of the league phase (QF 13-14 Jan, SF 10-11 Feb,
   // final 13-14 Mar 2027).
@@ -1337,6 +1352,65 @@ the packs of yellow-eyed wolves that are also
   const avFixtures = [
     { date: '2026-10-24', opp: 'Corpus Christi FC', venue: 'H', time: '7:30 PM' }, // season finale
   ];
+  // Re-checked 29 Nov 2026: still no 2027 USL League One schedule.
+
+  // ── Hibernian FC (added 29 Nov 2026) ────────────────────
+  // William Hill Scottish Premiership 2026/27 plus cups. Same
+  // conventions as the blocks above; Scottish kickoffs convert exactly
+  // like English ones (subtract 8, or 7 in the DST-gap windows).
+  // Base list from the SPFL's June release (Sky Sports), checked
+  // against ESPN's fixture list on 29 Nov 2026. Only fixtures from
+  // 2 Dec onward are listed, since the widget never shows past ones.
+  // Changes already applied:
+  //   Rangers (h)  Sat Dec 5  -> Mon Dec 7, 8pm UK (Sky Sports)
+  //   Hearts (a)   Sat Dec 26 -> Sun Dec 27, 12 noon UK (Sky Sports)
+  //   Celtic (a)   Sun Dec 13 -> Wed Jan 13, 7:45pm UK (moved for the
+  //                League Cup final; it was first moved from Sat Dec 12)
+  // Premier Sports Cup (League Cup): beat Hearts 2-1 in the semi-final
+  // on 1 Nov. The final against Rangers is Sun 13 Dec, 3pm UK, at
+  // Hampden (confirmed by the SPFL and hibernianfc.co.uk, 3 Nov).
+  // European exit: out of the Conference League in qualifying.
+  // Still to come: Scottish Cup 4th Round (weekend of Sat 16 Jan 2027,
+  // when Premiership clubs enter; draw not yet made), and the five
+  // post-split games from late April to mid-May, which the SPFL fixes
+  // after round 33 (Hearts at home, 10 Apr). Saturday 3pm games may
+  // still move for TV, so check the batches as they come out.
+  // venue: 'N' marks a neutral ground; it needs a "ground" field.
+  const hbGrounds = {
+    'Aberdeen':          'Pittodrie Stadium',
+    'Celtic':            'Celtic Park',
+    'Dundee':            'Dens Park',
+    'Dundee United':     'Tannadice Park',
+    'Falkirk':           'Falkirk Stadium',
+    'Heart of Midlothian': 'Tynecastle Park',
+    'Kilmarnock':        'Rugby Park',
+    'Motherwell':        'Fir Park',
+    'Rangers':           'Ibrox Stadium',
+    'St Johnstone':      'McDiarmid Park',
+    'St Mirren':         'St Mirren Park',              // sponsor names vary
+  };
+
+  const hbFixtures = [
+    { date: '2026-12-02', opp: 'Kilmarnock',          venue: 'A', time: '11:45 AM' },
+    { date: '2026-12-07', opp: 'Rangers',             venue: 'H', time: '12:00 PM' }, // moved for TV
+    { date: '2026-12-13', opp: 'Rangers',             venue: 'N', time: '7:00 AM',  comp: 'League Cup Final', ground: 'Hampden Park' },
+    { date: '2026-12-19', opp: 'St Johnstone',        venue: 'H', time: '7:00 AM' },
+    { date: '2026-12-27', opp: 'Heart of Midlothian', venue: 'A', time: '4:00 AM' },  // moved for TV
+    { date: '2026-12-30', opp: 'St Mirren',           venue: 'H', time: '11:45 AM' },
+    { date: '2027-01-02', opp: 'Falkirk',             venue: 'A', time: '7:00 AM' },
+    { date: '2027-01-09', opp: 'Motherwell',          venue: 'H', time: '7:00 AM' },
+    { date: '2027-01-13', opp: 'Celtic',              venue: 'A', time: '11:45 AM' }, // rearranged
+    { date: '2027-01-23', opp: 'Kilmarnock',          venue: 'H', time: '7:00 AM' },
+    { date: '2027-01-30', opp: 'Dundee',              venue: 'A', time: '7:00 AM' },
+    { date: '2027-02-03', opp: 'Dundee United',       venue: 'A', time: '11:45 AM' },
+    { date: '2027-02-13', opp: 'Aberdeen',            venue: 'H', time: '7:00 AM' },
+    { date: '2027-02-20', opp: 'Celtic',              venue: 'H', time: '7:00 AM' },
+    { date: '2027-02-27', opp: 'St Mirren',           venue: 'A', time: '7:00 AM' },
+    { date: '2027-03-13', opp: 'Falkirk',             venue: 'H', time: '7:00 AM' },
+    { date: '2027-03-20', opp: 'St Johnstone',        venue: 'A', time: '8:00 AM' },  // DST gap
+    { date: '2027-04-03', opp: 'Rangers',             venue: 'A', time: '7:00 AM' },
+    { date: '2027-04-10', opp: 'Heart of Midlothian', venue: 'H', time: '7:00 AM' },  // last pre-split game
+  ];
 
   // ── Piteå IF (added 27 Nov 2026) ────────────────────────
   // Women's team; formally Piteå IF Damfotbollsförening (Piteå IF
@@ -1354,6 +1428,7 @@ the packs of yellow-eyed wolves that are also
   // for the UK above, since Sweden changes clocks on the UK's dates.
   const ptGrounds = {};
 
+  // Re-checked 29 Nov 2026: no 2027 schedule or cup tie published yet.
   const ptFixtures = [];
 
   // ── Sligo Rovers (added 27 Nov 2026) ────────────────────
@@ -1366,6 +1441,7 @@ the packs of yellow-eyed wolves that are also
   // like UK ones (same clock changes), DST-gap windows included.
   const slGrounds = {};
 
+  // Re-checked 29 Nov 2026: 2027 LOI fixtures not out yet.
   const slFixtures = [];
 
   // ── Sligo Rovers Women (added 27 Nov 2026) ──────────────
@@ -1434,7 +1510,8 @@ the packs of yellow-eyed wolves that are also
     if (!next.venue) {
       venueLabel = 'Venue TBC';
     } else if (next.ground) {
-      venueLabel = next.ground + (next.venue === 'H' ? ' (Home)' : ' (Away)');
+      const side = { H: ' (Home)', A: ' (Away)', N: ' (Neutral)' };
+      venueLabel = next.ground + (side[next.venue] || '');
     } else if (next.venue === 'H') {
       venueLabel = homeGround + ' (Home)';
     } else {
@@ -1450,6 +1527,7 @@ the packs of yellow-eyed wolves that are also
   }
 
   renderNextMatch(avFixtures, 'av', 'Lancaster Municipal Stadium', avGrounds);
+  renderNextMatch(hbFixtures, 'hb', 'Easter Road', hbGrounds);
   renderNextMatch(ptFixtures, 'pt', 'LF Arena', ptGrounds);
   renderNextMatch(srFixtures, 'sr', 'Lumen Field', srGrounds);
   renderNextMatch(ssFixtures, 'ss', 'Lumen Field', ssGrounds);
