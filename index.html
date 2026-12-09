@@ -677,6 +677,19 @@ the packs of yellow-eyed wolves that are also
             </div>
           </div>
           <div class="club">
+            <div class="club-name">Partick Thistle</div>
+            <div class="tm">
+              <div class="tm-top"><span class="tm-tag" title="Men's team: Partick Thistle">M</span><span class="tm-opp" id="pt-opponent">Loading...</span><a class="tm-link" href="https://www.fotmob.com/teams/8426/overview" title="Partick Thistle on FotMob" aria-label="Partick Thistle on FotMob"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></div>
+              <div class="tm-when"><span id="pt-date">—</span><span id="pt-time">—</span></div>
+              <div class="tm-venue" id="pt-venue">—</div>
+            </div>
+            <div class="tm">
+              <div class="tm-top"><span class="tm-tag" title="Women's team: Partick Thistle Women">W</span><span class="tm-opp" id="ptw-opponent">Loading...</span><a class="tm-link" href="https://www.fotmob.com/teams/1716178/overview" title="Partick Thistle Women on FotMob" aria-label="Partick Thistle Women on FotMob"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></div>
+              <div class="tm-when"><span id="ptw-date">—</span><span id="ptw-time">—</span></div>
+              <div class="tm-venue" id="ptw-venue">—</div>
+            </div>
+          </div>
+          <div class="club">
             <div class="club-name">Seattle Sounders &amp; Reign</div>
             <div class="tm">
               <div class="tm-top"><span class="tm-tag" title="Men's team: Seattle Sounders FC">M</span><span class="tm-opp" id="ss-opponent">Loading...</span><a class="tm-link" href="https://www.fotmob.com/teams/130394/overview" title="Seattle Sounders FC on FotMob" aria-label="Seattle Sounders FC on FotMob"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></div>
@@ -1133,6 +1146,81 @@ the packs of yellow-eyed wolves that are also
     { date: '2027-04-18', opp: 'Swindon Town',           venue: 'H', time: '6:00 AM' },
   ];
 
+  // ── Partick Thistle (added 9 Dec 2026) ──────────────────
+  // William Hill Scottish Championship 2026/27, plus cups. League list
+  // from vavel.com (snapshot around 8 Dec 2026), matching FotMob on
+  // every date. Scottish kickoffs convert like English ones. Top of
+  // the table as of 9 Dec. Home ground is Firhill (sponsor names vary:
+  // currently The Wyre Stadium at Firhill).
+  // Scottish Cup 4th Round: at home to St Mirren, moved to Mon 18 Jan,
+  // 7:45pm UK, live on Premier Sports (Scotsman, BritBrief). The
+  // Scotsman's own fixture list says "Monday, January 17", but 17 Jan
+  // 2027 is a Sunday, so 18 Jan is taken as correct.
+  // KDM Evolution Trophy (Challenge Cup): at Airdrieonians, Tue 12 Jan,
+  // 7:45pm UK (vavel, oddspedia).
+  // Out of the League Cup. Saturday 3pm games may still move for TV.
+  // The Championship has no split; play-offs follow in May if they
+  // finish 2nd-4th.
+  const ptGrounds = {
+    'Airdrieonians':          'Excelsior Stadium',           // sponsor names vary
+    'Arbroath':               'Gayfield Park',
+    'Ayr United':             'Somerset Park',
+    'Dunfermline Athletic':   'East End Park',
+    'Greenock Morton':        'Cappielow Park',
+    'Inverness CT':           'Caledonian Stadium',          // sponsor names vary
+    'Livingston':             'Almondvale Stadium',          // sponsor names vary
+    'Raith Rovers':           'Stark\'s Park',
+    'Stenhousemuir':          'Ochilview Park',
+  };
+
+  const ptFixtures = [
+    { date: '2026-12-11', opp: 'Arbroath',               venue: 'A', time: '11:30 AM' }, // Friday night
+    { date: '2026-12-19', opp: 'Ayr United',             venue: 'H', time: '7:00 AM' },
+    { date: '2026-12-26', opp: 'Queen\'s Park',          venue: 'H', time: '7:00 AM' },
+    { date: '2027-01-02', opp: 'Stenhousemuir',          venue: 'A', time: '7:00 AM' },
+    { date: '2027-01-09', opp: 'Livingston',             venue: 'H', time: '7:00 AM' },
+    { date: '2027-01-12', opp: 'Airdrieonians',          venue: 'A', time: '11:45 AM', comp: 'Challenge Cup' },
+    { date: '2027-01-18', opp: 'St Mirren',              venue: 'H', time: '11:45 AM', comp: 'Scottish Cup' }, // moved for TV
+    { date: '2027-01-23', opp: 'Greenock Morton',        venue: 'A', time: '7:00 AM' },
+    { date: '2027-01-30', opp: 'Inverness CT',           venue: 'A', time: '7:00 AM' },
+    { date: '2027-02-13', opp: 'Raith Rovers',           venue: 'H', time: '7:00 AM' },
+    { date: '2027-02-20', opp: 'Dunfermline Athletic',   venue: 'A', time: '7:00 AM' },
+    { date: '2027-02-27', opp: 'Arbroath',               venue: 'H', time: '7:00 AM' },
+    { date: '2027-03-06', opp: 'Ayr United',             venue: 'A', time: '7:00 AM' },
+    { date: '2027-03-13', opp: 'Queen\'s Park',          venue: 'A', time: '7:00 AM' },
+    { date: '2027-03-20', opp: 'Stenhousemuir',          venue: 'H', time: '8:00 AM' },  // DST gap
+    { date: '2027-03-27', opp: 'Raith Rovers',           venue: 'A', time: '8:00 AM' },  // DST gap
+    { date: '2027-04-03', opp: 'Inverness CT',           venue: 'H', time: '7:00 AM' },
+    { date: '2027-04-10', opp: 'Greenock Morton',        venue: 'H', time: '7:00 AM' },
+    { date: '2027-04-17', opp: 'Livingston',             venue: 'A', time: '7:00 AM' },
+    { date: '2027-04-24', opp: 'Dunfermline Athletic',   venue: 'H', time: '7:00 AM' },
+    { date: '2027-04-30', opp: 'Arbroath',               venue: 'A', time: '11:45 AM' }, // final day, Friday night
+  ];
+
+  // ── Partick Thistle Women (added 9 Dec 2026) ────────────
+  // ScottishPower Women's Premier League (SWPL 1) 2026/27: ten teams,
+  // 18 rounds, then a split. Rounds 13-18 below (FotMob, betexplorer);
+  // post-split fixtures are fixed later and need adding by hand.
+  // Rangers (a) was moved to Sat 12 Dec, 5:30pm UK, at Broadwood
+  // Stadium (ptfc.co.uk, rangers.co.uk, Sky Sports). Motherwell (h)
+  // Sun 20 Dec: Sky Sports and FotMob say 2pm UK; betexplorer implies
+  // 4pm, so check. 2027 kickoffs are 2pm placeholders.
+  // Home ground is Petershill Park (Springburn) per the club's recent
+  // listings; some games are played at Firhill, so check.
+  // Women's Scottish Cup and SWPL Cup: not confirmed whether they are
+  // still in either (3rd Round v Boroughmuir Thistle was 22 Nov; SWPL
+  // Cup quarter-final at Rangers was 1 Nov). Add any tie once found.
+  const ptwGrounds = {};
+
+  const ptwFixtures = [
+    { date: '2026-12-12', opp: 'Rangers',                venue: 'A', time: '9:30 AM', ground: 'Broadwood Stadium' }, // moved
+    { date: '2026-12-20', opp: 'Motherwell',             venue: 'H', time: '6:00 AM' },  // check
+    { date: '2027-01-17', opp: 'Heart of Midlothian',    venue: 'H', time: '6:00 AM' },
+    { date: '2027-01-24', opp: 'Hibernian',              venue: 'A', time: '6:00 AM' },
+    { date: '2027-02-07', opp: 'Aberdeen',               venue: 'H', time: '6:00 AM' },
+    { date: '2027-02-21', opp: 'Celtic',                 venue: 'A', time: '6:00 AM' },  // last pre-split round
+  ];
+
   // ── Seattle Reign FC ────────────────────────────────────
   // NWSL 2026. Compiled from reignfc.com's "How to Watch" page (times
   // published in PT, no conversion needed) and cross-checked against
@@ -1466,6 +1554,8 @@ the packs of yellow-eyed wolves that are also
   renderNextMatch(bhwFixtures, 'bhw', 'Broadfield Stadium', bhwGrounds);
   renderNextMatch(leFixtures,  'le',  'The Dripping Pan', leGrounds);
   renderNextMatch(lewFixtures, 'lew', 'The Dripping Pan', lewGrounds);
+  renderNextMatch(ptFixtures,  'pt',  'Firhill Stadium', ptGrounds);
+  renderNextMatch(ptwFixtures, 'ptw', 'Petershill Park', ptwGrounds);
   renderNextMatch(srFixtures,  'sr',  'Lumen Field', srGrounds);
   renderNextMatch(ssFixtures,  'ss',  'Lumen Field', ssGrounds);
   renderNextMatch(slFixtures,  'sl',  'The Showgrounds', slGrounds);
