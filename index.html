@@ -320,6 +320,10 @@
     .poem-attr { font-size: 11px; color: var(--e03); margin-top: 10px; font-style: italic; }
 
     /* ── Section 9: next match ── */
+    /* One block per club, with a row each for the men's (M) and
+       women's (W) teams. A row whose season is over collapses to a
+       single "Season complete" line. The favourite club (Lewes) sits
+       first, set off by a heavier rule below it. */
 
     .s9 {
       padding: 10px 14px;
@@ -336,58 +340,61 @@
       border-bottom: 1px solid var(--e02);
     }
 
-    .s9-fixture + .s9-fixture {
-      margin-top: 6px;
-      padding-top: 6px;
+    .club + .club {
+      margin-top: 7px;
+      padding-top: 7px;
       border-top: 1px solid var(--e02);
     }
 
-    /* Match-day highlights. Placed after the separator rule above so
-       the border shorthand overrides its border-top on non-first
-       fixtures. Green = match today, yellow = match tomorrow. */
-    .s9-fixture.s9-today,
-    .s9-fixture.s9-tomorrow {
-      padding: 4px 7px;
-      margin-top: 6px;
-    }
-    .s9-header + .s9-fixture.s9-today,
-    .s9-header + .s9-fixture.s9-tomorrow { margin-top: 0; }
-    .s9-fixture.s9-today    { border: 2px solid #7D8C68; }
-    .s9-fixture.s9-tomorrow { border: 2px solid #B59C62; }
-
-    /* Club name with the FotMob link on the same line. */
-    .s9-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 1px;
-    }
-
-    .s9-club {
-      font-size: 13px;
+    .club-name {
+      font-size: 12px;
       color: #7D8C68;
+      margin-bottom: 3px;
     }
 
-    .s9-link {
-      flex-shrink: 0;
-      font-size: 10px;
-      color: #749688;
-      text-decoration: none;
+    /* Favourite club (Lewes) sits first; a slightly heavier rule
+       separates it from the rest. */
+    .club.fav + .club { border-top: 2px solid var(--e03); }
+
+    .tm + .tm { margin-top: 5px; }
+
+    /* Top line: M/W tag, opponent, link icon. */
+    .tm-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .s9-link:hover { color: var(--e0A); text-decoration: underline; }
-
-    .s9-opponent {
+    .tm-tag {
+      flex: 0 0 14px;
       font-size: 10px;
+      line-height: 12px;
+      text-align: center;
+      color: var(--e04);
+      border: 1px solid var(--e03);
+    }
+
+    .tm-opp {
+      flex: 1;
+      min-width: 0;
+      font-size: 11px;
       color: #6F8996;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 2px;
+      letter-spacing: 0.04em;
     }
 
-    /* Date on the left, kickoff on the right. */
-    .s9-when {
+    .tm-link {
+      flex: 0 0 auto;
+      display: inline-flex;
+      color: #749688;
+    }
+    .tm-link:hover { color: var(--e0A); }
+
+    /* Date on the left, kickoff on the right, indented under the
+       opponent. */
+    .tm-when, .tm-venue { padding-left: 20px; }
+
+    .tm-when {
       display: flex;
       justify-content: space-between;
       font-size: 11px;
@@ -396,15 +403,28 @@
 
     /* One line only; long stadium names are trimmed with an ellipsis
        (hover to see the full name). */
-    .s9-venue {
+    .tm-venue {
       font-size: 10px;
       color: var(--e03);
       font-style: italic;
-      margin-top: 1px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
+    .tm-done .tm-when, .tm-done .tm-venue { display: none; }
+    .tm-done .tm-opp { color: var(--e03); }
+
+    /* Match-day highlights: green = match today, yellow = tomorrow.
+       The negative margins cancel the border and padding so the text
+       does not shift. */
+    .tm.tm-today, .tm.tm-tomorrow {
+      margin-left: -8px;
+      margin-right: -8px;
+      padding: 3px 6px;
+    }
+    .tm.tm-today    { border: 2px solid #7D8C68; }
+    .tm.tm-tomorrow { border: 2px solid #B59C62; }
 
     /* ── Section 11: countdown ── */
 
@@ -617,78 +637,87 @@ the packs of yellow-eyed wolves that are also
         </div>
       </div>
 
-      <!-- Far right: next match -->
+      <!-- Far right: next match. Lewes (favourite) first, then the
+           rest alphabetically; M = men's team, W = women's team. -->
       <div class="match-col">
         <div class="box s9">
           <div class="s9-header">Next Match</div>
-          <div class="s9-fixture">
-            <div class="s9-top"><span class="s9-club">AV Alta FC</span><a class="s9-link" href="https://www.fotmob.com/teams/1701876/overview">FotMob ↗</a></div>
-            <div class="s9-opponent" id="av-opponent">Loading...</div>
-            <div class="s9-when"><span id="av-date">—</span><span id="av-time">—</span></div>
-            <div class="s9-venue" id="av-venue">—</div>
+          <div class="club fav">
+            <div class="club-name">Lewes FC</div>
+            <div class="tm">
+              <div class="tm-top"><span class="tm-tag" title="Men's team: Lewes FC">M</span><span class="tm-opp" id="le-opponent">Loading...</span><a class="tm-link" href="https://www.fotmob.com/teams/8660/overview" title="Lewes FC on FotMob" aria-label="Lewes FC on FotMob"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></div>
+              <div class="tm-when"><span id="le-date">—</span><span id="le-time">—</span></div>
+              <div class="tm-venue" id="le-venue">—</div>
+            </div>
+            <div class="tm">
+              <div class="tm-top"><span class="tm-tag" title="Women's team: Lewes FC Women">W</span><span class="tm-opp" id="lew-opponent">Loading...</span><a class="tm-link" href="https://www.sofascore.com/team/football/lewes-fc-women/301366" title="Lewes FC Women on SofaScore" aria-label="Lewes FC Women on SofaScore"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></div>
+              <div class="tm-when"><span id="lew-date">—</span><span id="lew-time">—</span></div>
+              <div class="tm-venue" id="lew-venue">—</div>
+            </div>
           </div>
-          <div class="s9-fixture">
-            <div class="s9-top"><span class="s9-club" title="Brighton &amp; Hove Albion">Brighton</span><a class="s9-link" href="https://www.fotmob.com/teams/10204/overview">FotMob ↗</a></div>
-            <div class="s9-opponent" id="bh-opponent">Loading...</div>
-            <div class="s9-when"><span id="bh-date">—</span><span id="bh-time">—</span></div>
-            <div class="s9-venue" id="bh-venue">—</div>
+          <div class="club">
+            <div class="club-name">AV Alta FC</div>
+            <div class="tm">
+              <div class="tm-top"><span class="tm-tag" title="Men's team: AV Alta FC">M</span><span class="tm-opp" id="av-opponent">Loading...</span><a class="tm-link" href="https://www.fotmob.com/teams/1701876/overview" title="AV Alta FC on FotMob" aria-label="AV Alta FC on FotMob"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></div>
+              <div class="tm-when"><span id="av-date">—</span><span id="av-time">—</span></div>
+              <div class="tm-venue" id="av-venue">—</div>
+            </div>
           </div>
-          <div class="s9-fixture">
-            <div class="s9-top"><span class="s9-club" title="Brighton &amp; Hove Albion Women">Brighton Women</span><a class="s9-link" href="https://www.fotmob.com/teams/231505/overview">FotMob ↗</a></div>
-            <div class="s9-opponent" id="bhw-opponent">Loading...</div>
-            <div class="s9-when"><span id="bhw-date">—</span><span id="bhw-time">—</span></div>
-            <div class="s9-venue" id="bhw-venue">—</div>
+          <div class="club">
+            <div class="club-name">Brighton &amp; Hove Albion</div>
+            <div class="tm">
+              <div class="tm-top"><span class="tm-tag" title="Men's team: Brighton &amp; Hove Albion">M</span><span class="tm-opp" id="bh-opponent">Loading...</span><a class="tm-link" href="https://www.fotmob.com/teams/10204/overview" title="Brighton &amp; Hove Albion on FotMob" aria-label="Brighton &amp; Hove Albion on FotMob"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></div>
+              <div class="tm-when"><span id="bh-date">—</span><span id="bh-time">—</span></div>
+              <div class="tm-venue" id="bh-venue">—</div>
+            </div>
+            <div class="tm">
+              <div class="tm-top"><span class="tm-tag" title="Women's team: Brighton &amp; Hove Albion Women">W</span><span class="tm-opp" id="bhw-opponent">Loading...</span><a class="tm-link" href="https://www.fotmob.com/teams/231505/overview" title="Brighton &amp; Hove Albion Women on FotMob" aria-label="Brighton &amp; Hove Albion Women on FotMob"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></div>
+              <div class="tm-when"><span id="bhw-date">—</span><span id="bhw-time">—</span></div>
+              <div class="tm-venue" id="bhw-venue">—</div>
+            </div>
           </div>
-          <div class="s9-fixture">
-            <div class="s9-top"><span class="s9-club">Lewes FC</span><a class="s9-link" href="https://www.fotmob.com/teams/8660/overview">FotMob ↗</a></div>
-            <div class="s9-opponent" id="le-opponent">Loading...</div>
-            <div class="s9-when"><span id="le-date">—</span><span id="le-time">—</span></div>
-            <div class="s9-venue" id="le-venue">—</div>
+          <div class="club">
+            <div class="club-name">Seattle Sounders &amp; Reign</div>
+            <div class="tm">
+              <div class="tm-top"><span class="tm-tag" title="Men's team: Seattle Sounders FC">M</span><span class="tm-opp" id="ss-opponent">Loading...</span><a class="tm-link" href="https://www.fotmob.com/teams/130394/overview" title="Seattle Sounders FC on FotMob" aria-label="Seattle Sounders FC on FotMob"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></div>
+              <div class="tm-when"><span id="ss-date">—</span><span id="ss-time">—</span></div>
+              <div class="tm-venue" id="ss-venue">—</div>
+            </div>
+            <div class="tm">
+              <div class="tm-top"><span class="tm-tag" title="Women's team: Seattle Reign FC">W</span><span class="tm-opp" id="sr-opponent">Loading...</span><a class="tm-link" href="https://www.fotmob.com/teams/433031/overview" title="Seattle Reign FC on FotMob" aria-label="Seattle Reign FC on FotMob"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></div>
+              <div class="tm-when"><span id="sr-date">—</span><span id="sr-time">—</span></div>
+              <div class="tm-venue" id="sr-venue">—</div>
+            </div>
           </div>
-          <div class="s9-fixture">
-            <div class="s9-top"><span class="s9-club">Lewes FC Women</span><a class="s9-link" href="https://www.sofascore.com/team/football/lewes-fc-women/301366">SofaScore ↗</a></div>
-            <div class="s9-opponent" id="lew-opponent">Loading...</div>
-            <div class="s9-when"><span id="lew-date">—</span><span id="lew-time">—</span></div>
-            <div class="s9-venue" id="lew-venue">—</div>
+          <div class="club">
+            <div class="club-name">Sligo Rovers</div>
+            <div class="tm">
+              <div class="tm-top"><span class="tm-tag" title="Men's team: Sligo Rovers">M</span><span class="tm-opp" id="sl-opponent">Loading...</span><a class="tm-link" href="https://www.fotmob.com/teams/6361/overview" title="Sligo Rovers on FotMob" aria-label="Sligo Rovers on FotMob"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></div>
+              <div class="tm-when"><span id="sl-date">—</span><span id="sl-time">—</span></div>
+              <div class="tm-venue" id="sl-venue">—</div>
+            </div>
+            <div class="tm">
+              <div class="tm-top"><span class="tm-tag" title="Women's team: Sligo Rovers Women">W</span><span class="tm-opp" id="slw-opponent">Loading...</span><a class="tm-link" href="https://www.fotmob.com/teams/1324050/overview" title="Sligo Rovers Women on FotMob" aria-label="Sligo Rovers Women on FotMob"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></div>
+              <div class="tm-when"><span id="slw-date">—</span><span id="slw-time">—</span></div>
+              <div class="tm-venue" id="slw-venue">—</div>
+            </div>
           </div>
-          <div class="s9-fixture">
-            <div class="s9-top"><span class="s9-club">Seattle Reign FC</span><a class="s9-link" href="https://www.fotmob.com/teams/433031/overview">FotMob ↗</a></div>
-            <div class="s9-opponent" id="sr-opponent">Loading...</div>
-            <div class="s9-when"><span id="sr-date">—</span><span id="sr-time">—</span></div>
-            <div class="s9-venue" id="sr-venue">—</div>
-          </div>
-          <div class="s9-fixture">
-            <div class="s9-top"><span class="s9-club">Seattle Sounders FC</span><a class="s9-link" href="https://www.fotmob.com/teams/130394/overview">FotMob ↗</a></div>
-            <div class="s9-opponent" id="ss-opponent">Loading...</div>
-            <div class="s9-when"><span id="ss-date">—</span><span id="ss-time">—</span></div>
-            <div class="s9-venue" id="ss-venue">—</div>
-          </div>
-          <div class="s9-fixture">
-            <div class="s9-top"><span class="s9-club">Sligo Rovers</span><a class="s9-link" href="https://www.fotmob.com/teams/6361/overview">FotMob ↗</a></div>
-            <div class="s9-opponent" id="sl-opponent">Loading...</div>
-            <div class="s9-when"><span id="sl-date">—</span><span id="sl-time">—</span></div>
-            <div class="s9-venue" id="sl-venue">—</div>
-          </div>
-          <div class="s9-fixture">
-            <div class="s9-top"><span class="s9-club">Sligo Rovers Women</span><a class="s9-link" href="https://www.fotmob.com/teams/1324050/overview">FotMob ↗</a></div>
-            <div class="s9-opponent" id="slw-opponent">Loading...</div>
-            <div class="s9-when"><span id="slw-date">—</span><span id="slw-time">—</span></div>
-            <div class="s9-venue" id="slw-venue">—</div>
-          </div>
-          <div class="s9-fixture">
-            <div class="s9-top"><span class="s9-club">Werder Bremen</span><a class="s9-link" href="https://www.fotmob.com/teams/8697/overview">FotMob ↗</a></div>
-            <div class="s9-opponent" id="wb-opponent">Loading...</div>
-            <div class="s9-when"><span id="wb-date">—</span><span id="wb-time">—</span></div>
-            <div class="s9-venue" id="wb-venue">—</div>
-          </div>
-          <div class="s9-fixture">
-            <div class="s9-top"><span class="s9-club">Werder Bremen Women</span><a class="s9-link" href="https://www.fotmob.com/teams/672089/overview">FotMob ↗</a></div>
-            <div class="s9-opponent" id="wbw-opponent">Loading...</div>
-            <div class="s9-when"><span id="wbw-date">—</span><span id="wbw-time">—</span></div>
-            <div class="s9-venue" id="wbw-venue">—</div>
+          <div class="club">
+            <div class="club-name">Werder Bremen</div>
+            <div class="tm">
+              <div class="tm-top"><span class="tm-tag" title="Men's team: Werder Bremen">M</span><span class="tm-opp" id="wb-opponent">Loading...</span><a class="tm-link" href="https://www.fotmob.com/teams/8697/overview" title="Werder Bremen on FotMob" aria-label="Werder Bremen on FotMob"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></div>
+              <div class="tm-when"><span id="wb-date">—</span><span id="wb-time">—</span></div>
+              <div class="tm-venue" id="wb-venue">—</div>
+            </div>
+            <div class="tm">
+              <div class="tm-top"><span class="tm-tag" title="Women's team: Werder Bremen Women">W</span><span class="tm-opp" id="wbw-opponent">Loading...</span><a class="tm-link" href="https://www.fotmob.com/teams/672089/overview" title="Werder Bremen Women on FotMob" aria-label="Werder Bremen Women on FotMob"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></div>
+              <div class="tm-when"><span id="wbw-date">—</span><span id="wbw-time">—</span></div>
+              <div class="tm-venue" id="wbw-venue">—</div>
+            </div>
           </div>
         </div>
       </div>
+
       <!-- Wikipedia: on this day, spanning palette + center columns -->
       <div class="box s8 s8-bar">
         <div class="otd-header" id="otd-date">On this day</div>
@@ -1367,14 +1396,16 @@ the packs of yellow-eyed wolves that are also
     const timeEl = document.getElementById(prefix + '-time');
     const venueEl = document.getElementById(prefix + '-venue');
 
-    // Highlight the block when the next match is today (green) or
+    // Highlight the team's row when the next match is today (green) or
     // tomorrow (yellow). Both dates are computed in Pacific time to
     // match todayStr; anchoring at noon avoids any DST edge cases
     // when stepping forward one day.
-    const fixtureEl = oppEl.closest('.s9-fixture');
-    fixtureEl.classList.remove('s9-today', 's9-tomorrow');
+    const fixtureEl = oppEl.closest('.tm');
+    fixtureEl.classList.remove('tm-today', 'tm-tomorrow', 'tm-done');
 
     if (!next) {
+      // Collapse the row to one line; the CSS hides date and venue.
+      fixtureEl.classList.add('tm-done');
       oppEl.textContent = 'Season complete';
       dateEl.textContent = '—';
       timeEl.textContent = '—';
@@ -1389,9 +1420,9 @@ the packs of yellow-eyed wolves that are also
 
     // Only highlight fixtures with a fixed date, not a window.
     if (!next.dateEnd && next.date === todayStr) {
-      fixtureEl.classList.add('s9-today');
+      fixtureEl.classList.add('tm-today');
     } else if (!next.dateEnd && next.date === tomorrowStr) {
-      fixtureEl.classList.add('s9-tomorrow');
+      fixtureEl.classList.add('tm-tomorrow');
     }
 
     const d = new Date(next.date + 'T12:00:00');
@@ -1423,6 +1454,7 @@ the packs of yellow-eyed wolves that are also
     }
 
     oppEl.textContent = next.comp ? next.opp + ' (' + next.comp + ')' : next.opp;
+    oppEl.title = oppEl.textContent;
     dateEl.textContent = dateLabel;
     timeEl.textContent = next.time ? next.time + ' PT' : 'TBC';
     venueEl.textContent = venueLabel;
